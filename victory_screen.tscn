@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://6vm0jbkbki6x"]
+
+[ext_resource type="Script" uid="uid://b18t1su3sfsb6" path="res://victory_screen.gd" id="1_rbj82"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gt8qv"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_w3hxg"]
+font_size = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4tlu"]
+bg_color = Color(0.5686275, 1, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdghx"]
+bg_color = Color(0.5686275, 1, 0, 1)
+
+[node name="VictoryScreen" type="CanvasLayer" unique_id=2047584349]
+layer = 100
+script = ExtResource("1_rbj82")
+
+[node name="Control" type="Control" parent="." unique_id=2130160513]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1324774818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control" unique_id=1077037660]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 55.0
+offset_right = 1156.0
+offset_bottom = 143.0
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_gt8qv")
+
+[node name="StatsLabel" type="Label" parent="Control" unique_id=570169631]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -41.5
+offset_bottom = 41.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_w3hxg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="Control" unique_id=1964504212]
+layout_mode = 0
+offset_left = 379.0
+offset_top = 638.0
+offset_right = 660.0
+offset_bottom = 745.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_l4tlu")
+text = "Retry
+"
+
+[node name="QuitButton" type="Button" parent="Control" unique_id=2096223092]
+layout_mode = 0
+offset_left = 1291.0
+offset_top = 647.0
+offset_right = 1572.0
+offset_bottom = 754.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_fdghx")
+text = "Quit
+"
+
+[connection signal="pressed" from="Control/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="Control/QuitButton" to="." method="_on_quit_button_pressed"]

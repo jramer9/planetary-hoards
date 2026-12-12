@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cy4y17xmsv56p"]
+
+[ext_resource type="Texture2D" uid="uid://b6or2vvkqik15" path="res://Planet Background.png" id="1_05l2w"]
+[ext_resource type="Script" uid="uid://nfd7dsult15a" path="res://title_screen.gd" id="1_hafda"]
+[ext_resource type="Texture2D" uid="uid://cv1fq0wvpdl7a" path="res://play_button.png" id="2_hafda"]
+[ext_resource type="Texture2D" uid="uid://duxxdls0yr1vb" path="res://play_button_pr.png" id="3_tpml5"]
+[ext_resource type="Texture2D" uid="uid://co8p7hi8abqst" path="res://play_button_h.png" id="4_jqemp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gt8qv"]
+font_size = 120
+
+[node name="TitleScreen" type="Control" unique_id=1442408187]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hafda")
+
+[node name="Background" type="TextureRect" parent="." unique_id=257570821]
+layout_mode = 0
+offset_right = 1931.0
+offset_bottom = 1079.0
+texture = ExtResource("1_05l2w")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=802692482]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 130.0
+offset_right = 1452.0
+offset_bottom = 295.0
+text = "Planetary Hoards"
+label_settings = SubResource("LabelSettings_gt8qv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1118785660]
+layout_mode = 0
+offset_left = 862.0
+offset_top = 371.0
+offset_right = 1062.0
+offset_bottom = 571.0
+texture_normal = ExtResource("2_hafda")
+texture_pressed = ExtResource("3_tpml5")
+texture_hover = ExtResource("4_jqemp")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

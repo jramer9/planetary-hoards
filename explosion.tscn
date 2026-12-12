@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bp6mdxf6lywc7"]
+
+[ext_resource type="Texture2D" uid="uid://dkhl8p50cyecu" path="res://Explosion Sprites/Explosion_A_01.png" id="1_l04k4"]
+[ext_resource type="Texture2D" uid="uid://bet3inibu1q3j" path="res://Explosion Sprites/Explosion_A_02.png" id="2_cf70p"]
+[ext_resource type="Texture2D" uid="uid://drkafxhuklqt1" path="res://Explosion Sprites/Explosion_A_03.png" id="3_3xjsk"]
+[ext_resource type="Texture2D" uid="uid://brbbef2ebfeeu" path="res://Explosion Sprites/Explosion_A_04.png" id="4_gjpps"]
+[ext_resource type="Texture2D" uid="uid://dl65pj2l5k7rm" path="res://Explosion Sprites/Explosion_A_05.png" id="5_ew515"]
+[ext_resource type="Script" uid="uid://b7ftkvfknva7g" path="res://explosion.gd" id="6_6cxdk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gt8qv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l04k4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cf70p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3xjsk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gjpps")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ew515")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Explosion" type="AnimatedSprite2D" unique_id=1225239008]
+sprite_frames = SubResource("SpriteFrames_gt8qv")
+frame = 4
+frame_progress = 1.0
+script = ExtResource("6_6cxdk")

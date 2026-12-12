@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://d3s4b813afdvw"]
+
+[ext_resource type="Script" uid="uid://bct31lap056tq" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://b6or2vvkqik15" path="res://Planet Background.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://don83f2wqjs4k" path="res://player.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://btjk75clfyalu" path="res://Player_withPistol.png" id="3_1bvp3"]
+[ext_resource type="Shader" uid="uid://dx26fv3hk428a" path="res://shield_2d.gdshader" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://dwoup2ckajsq6" path="res://new_noise_texture_2d.tres" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://djimeqid8sdd0" path="res://vecteezy_circle-symbol-graphic_35745816.png" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://cp57vqjpgph5y" path="res://Sounds/gun_shoot.wav" id="8_5vw27"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gt8qv"]
+size = Vector2(188, 259)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gt8qv"]
+radius = 131.93938
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_m1jyq"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qng1f"]
+noise = SubResource("FastNoiseLite_m1jyq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gt8qv"]
+shader = ExtResource("5_7mycd")
+shader_parameter/displacement_noise_texture = SubResource("NoiseTexture2D_qng1f")
+shader_parameter/haze_noise_texture = ExtResource("6_5vw27")
+shader_parameter/base_colour = Color(0.14, 0.21, 0.57, 1)
+shader_parameter/secondary_colour = Color(0.53, 0.68, 1, 1)
+shader_parameter/displacement_amount = 0.15
+shader_parameter/displacement_speed = 0.1
+shader_parameter/distortion_speed = 0.1
+shader_parameter/alpha_amount = 0.6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hso8w"]
+size = Vector2(10, 5350)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q1u6b"]
+size = Vector2(10, 5350)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wqgq8"]
+size = Vector2(5280, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2qwa"]
+size = Vector2(5280, 10)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gt8qv"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_56pn8"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_5ney8"]
+font_size = 50
+
+[node name="Main" type="Node2D" unique_id=1402462090]
+script = ExtResource("1_1bvp3")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=705901664]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_ig7tw")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=594947753 groups=["player"]]
+script = ExtResource("2_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1363815042]
+position = Vector2(12, 15.5)
+shape = SubResource("RectangleShape2D_gt8qv")
+
+[node name="PlayerWithPistol" type="Sprite2D" parent="Player" unique_id=309799279]
+unique_name_in_owner = true
+position = Vector2(9, 12)
+texture = ExtResource("3_1bvp3")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1054919290]
+zoom = Vector2(0.5, 0.5)
+limit_left = -2800
+limit_top = -2800
+limit_right = 2800
+limit_bottom = 2800
+editor_draw_limits = true
+
+[node name="ShootTimer" type="Timer" parent="Player" unique_id=1912136923]
+wait_time = 0.8
+
+[node name="PickupArea" type="Area2D" parent="Player" unique_id=1260056533 groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/PickupArea" unique_id=535413925]
+position = Vector2(14, 11)
+shape = SubResource("CircleShape2D_gt8qv")
+
+[node name="ShieldBubble" type="Sprite2D" parent="Player" unique_id=1051003616]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_gt8qv")
+position = Vector2(13, 4)
+scale = Vector2(0.1, 0.102)
+texture = ExtResource("7_272bh")
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="Player" unique_id=1419397278]
+unique_name_in_owner = true
+stream = ExtResource("8_5vw27")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=379931320]
+position = Vector2(-2635, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=751496769]
+position = Vector2(-1, 0)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_hso8w")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=773765333]
+position = Vector2(2635, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=127542545]
+shape = SubResource("RectangleShape2D_q1u6b")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=561263180]
+position = Vector2(0, -2685)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=664829712]
+shape = SubResource("RectangleShape2D_wqgq8")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1925606922]
+position = Vector2(0, 2685)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1366698672]
+shape = SubResource("RectangleShape2D_q2qwa")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1963133535]
+wait_time = 1.5
+autostart = true
+
+[node name="WaveTimer" type="Timer" parent="." unique_id=542525879]
+unique_name_in_owner = true
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=346294730]
+unique_name_in_owner = true
+
+[node name="Control" type="CanvasLayer" parent="CanvasLayer" unique_id=1567261830]
+
+[node name="WaveTimerLabel" type="Label" parent="CanvasLayer/Control" unique_id=541383142]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 53.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_gt8qv")
+horizontal_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="CanvasLayer/Control" unique_id=1540324775]
+unique_name_in_owner = true
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 70.0
+offset_bottom = 53.0
+label_settings = SubResource("LabelSettings_56pn8")
+
+[node name="XPLabel" type="Label" parent="CanvasLayer/Control" unique_id=747603003]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = 30.0
+offset_right = -73.0
+offset_bottom = 99.0
+grow_horizontal = 0
+label_settings = SubResource("LabelSettings_5ney8")
+
+[connection signal="area_entered" from="Player/PickupArea" to="Player" method="_on_pickup_area_area_entered"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
