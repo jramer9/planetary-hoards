@@ -72,6 +72,7 @@ func _on_shoot_timer_timeout():
 
 func take_damage(amount: int):
 	current_health -= amount
+	hit_sound.volume_db = -10
 	hit_sound.play()
 	if current_health <= 0:
 		die()

@@ -30,6 +30,7 @@ var harvesting = 1
 @onready var shield_bubble = %ShieldBubble
 @onready var canvas_layer = %CanvasLayer
 @onready var shoot_sound = %ShootSound
+@onready var hurt_sound = %HurtSound
 
 # Load the bullet scene so we can create copies of it
 var bullet_scene = preload("res://laser_bullet.tscn")
@@ -80,6 +81,7 @@ func _on_shoot_timer_timeout():
 	bullet.crit_multiplier = crit_multiplier
 
 func take_damage(amount):
+	hurt_sound.play()
 	if randf() < dodge_chance:
 		var dodge_tween = create_tween()
 		sprite.modulate = Color(0, 0.5, 1, 1)

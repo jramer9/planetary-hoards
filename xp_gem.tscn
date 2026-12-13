@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://drnki5vappufu" path="res://XP Gem.png" id="1_1yue2"]
 [ext_resource type="Script" uid="uid://csmatihjyfjk5" path="res://xp_gem.gd" id="1_plb6h"]
+[ext_resource type="AudioStream" uid="uid://drdglpbm4nvi0" path="res://Sounds/xp_pickup.wav" id="3_iafq8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1yue2"]
 radius = 148.86235
@@ -16,3 +17,7 @@ texture = ExtResource("1_1yue2")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1656589670]
 scale = Vector2(0.25, 0.25)
 shape = SubResource("CircleShape2D_1yue2")
+
+[node name="XPSound" type="AudioStreamPlayer" parent="." unique_id=1500034382]
+unique_name_in_owner = true
+stream = ExtResource("3_iafq8")

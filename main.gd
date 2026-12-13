@@ -32,7 +32,7 @@ func start_next_wave():
 	wave_timer.wait_time = duration
 	wave_timer.start()
 	
-	var new_spawn_time = max(0.15, 1.5 - (current_wave * 0.1))
+	var new_spawn_time = max(0.3, 2.5 - (current_wave * 0.05))
 	spawn_timer.wait_time = new_spawn_time
 	
 	spawn_timer.start()
